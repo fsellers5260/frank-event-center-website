@@ -1,0 +1,223 @@
+/* -------------------
+   Global Styles
+------------------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+    color: #333;
+    animation: fadeIn 1s ease-in;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* -------------------
+   Header & Navigation
+------------------- */
+header {
+    background: linear-gradient(120deg, #9d7c2d, #d1d0d0);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.nav-bar {
+    background-color: #333;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.nav-bar a {
+    color: white;
+    text-decoration: none;
+    margin: 8px 15px;
+    font-weight: bold;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Animated underline on hover */
+.nav-bar a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: #ffcc00;
+    left: 0;
+    bottom: -5px;
+    transition: width 0.3s ease;
+}
+
+.nav-bar a:hover::after {
+    width: 100%;
+}
+
+.nav-bar a:hover {
+    color: #ffcc00;
+}
+
+/* -------------------
+   Layout
+------------------- */
+.container {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* -------------------
+   Images
+------------------- */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 15px 0;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.venue-examples{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+.venue-examples img {
+    max-width: 40%;
+}
+
+/* Image hover animation */
+img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* -------------------
+   Typography
+------------------- */
+h1, h2 {
+    color: #222;
+}
+
+ul {
+    line-height: 1.8;
+}
+
+/* -------------------
+   Table Styles
+------------------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    animation: fadeIn 1.2s ease-in;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ccc;
+}
+
+th {
+    background-color: #222;
+    color: white;
+}
+
+tr:hover {
+    background-color: #f9f9f9;
+    transition: background-color 0.3s ease;
+}
+
+/* -------------------
+   Footer
+------------------- */
+footer {
+    text-align: center;
+    padding: 18px;
+    background-color: #222;
+    color: white;
+    margin-top: 40px;
+}
+
+/* -------------------
+   Responsive Design
+------------------- */
+@media (max-width: 768px) {
+
+    header {
+        padding: 25px 15px;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+    nav a {
+        margin: 10px 0;
+    }
+
+    .container {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+}
+
+/* Extra-small screens */
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 1.6em;
+    }
+
+    h2 {
+        font-size: 1.3em;
+    }
+
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    th {
+        display: none;
+    }
+
+    tr {
+        margin-bottom: 15px;
+        border-bottom: 2px solid #ddd;
+    }
+
+    td {
+        padding: 10px;
+        position: relative;
+    }
+
+    td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+    }
+}
